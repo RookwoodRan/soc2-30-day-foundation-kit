@@ -1,0 +1,29 @@
+id,week,workstream,task,owner,start_day,due_day,deliverable,exit_criteria,depends_on,meeting
+M-01,1,Kickoff,Kickoff call with founders and security lead,Advisor (Rani),1,1,Kickoff deck; agreed RACI,"Founders confirm goals, timeline and security lead time",,Kickoff
+M-02,1,Discovery,"Collect system inventory and access lists (AWS, GitHub, Google Workspace, Datadog)",Security lead (Tomás),1,3,System inventory; user exports,Every in-scope system listed with an owner,M-01,
+M-03,1,Scoping,"Draft scoping memo (boundary, criteria, Type 1 vs Type 2)",Advisor (Rani),2,3,Scoping memo v1,Memo shared with founders,M-02,
+M-04,1,Quick wins,Remove stale accounts found on discovery; turn on branch protection for the Terraform repo,Security lead (Tomás),2,5,Change records,No stale accounts; branch protection on every production repo,M-02,
+M-05,1,Risk,Run risk workshop (including fraud and AI risks) and build the risk register,Advisor (Rani),4,7,Risk register v1,"At least 20 risks scored, each with an owner",M-03,
+M-06,1,Vendors,Build vendor inventory with risk tiers,Security lead (Tomás),4,7,Vendor inventory,All vendors tiered; high-tier vendors flagged for review,M-02,
+M-07,2,Milestone,Week 1 milestone: scoping sign-off,Advisor (Rani),8,8,Signed scoping memo,"Founders approve boundary, criteria and Type 1 then Type 2",M-03; M-05,Milestone 1
+M-08,2,Policies,Draft policies P01 to P05,Advisor (Rani),8,11,Policy drafts,Drafts shared for owner review,M-07,
+M-09,2,Policies,Draft policies P06 to P10,Advisor (Rani),9,12,Policy drafts,Drafts shared for owner review,M-07,
+M-10,2,Controls,Draft control matrix mapped to Security and Confidentiality criteria,Advisor (Rani),8,12,Control matrix v1,Every in-scope criterion covered by at least one control,M-07,
+M-11,2,Data,Verify no production customer data in staging or development,Security lead (Tomás),8,10,Scan result,"Clean scan, or a remediation ticket for each finding",M-07,
+M-12,2,Access,Run first quarterly access review (baseline),Security lead (Tomás),10,14,Signed access review,All in-scope systems reviewed; changes recorded,M-04,
+M-13,2,Vendors,Request SOC 2 reports from AWS and the model provider,Security lead (Tomás),8,9,Report requests,Requests sent; NDA in place for the model provider,M-06,
+M-14,3,Milestone,Week 2 milestone: policy and control review,Advisor (Rani),16,16,Owner feedback log,Every policy owner has commented on their draft,M-08; M-09; M-10,Milestone 2
+M-15,3,Policies,Final edits; CEO approves policy set,CEO (Dana),16,18,Approved policy set v1.0,Signed approval record,M-14,
+M-16,3,People,Publish policies and launch acknowledgements and security awareness training (with AI module),People and Ops (Leah),18,19,Acknowledgement and training campaign,Campaign live for all 40 staff,M-15,
+M-17,3,Continuity,Run first backup restore test,Security lead (Tomás),15,19,Restore test record,Restore completed and timed against RTO/RPO,M-07,
+M-18,3,Change,Turn on Terraform drift detection and the CI security scans as required checks,CTO (Ravi),15,21,CI configuration,Required checks enforced on production repos,M-10,
+M-19,3,AI,"Wire the AI evaluation suite (quality, safety, leakage) into pull requests",CTO (Ravi),15,22,Evaluation job in CI,Suite runs on every prompt or model change,M-10,
+M-20,3,Auditor,Shortlist and engage an auditor,CEO (Dana),15,21,Signed engagement letter,Auditor and Type 1 as-of date agreed,M-07,
+M-21,3,Vendors,Review AWS and model provider SOC 2 reports; map CSOCs,Advisor (Rani),17,22,Review memos; CSOC mapping,Exceptions assessed; CSOCs mapped to controls,M-13,
+M-22,4,Milestone,Week 3 milestone: control implementation check,Advisor (Rani),22,22,Control status report,Open gaps each have an owner and date,M-15; M-18,Milestone 3
+M-23,4,Incident,Approve IR plan; run tabletop (cross-tenant AI exposure scenario),Security lead (Tomás),23,26,IR plan; tabletop record,Plan approved; lessons logged,M-15,
+M-24,4,Comms,"Publish trust page (security contact, subprocessors, AI data use)",Customer Success (Amara),23,27,Trust page,Live and linked from the website footer,M-15,
+M-25,4,Evidence,Collect evidence for each control into the evidence folder,Security lead (Tomás),22,28,Evidence folder,Evidence saved and named by control ID,M-22,
+M-26,4,Readiness,Readiness self-assessment against the control matrix,Advisor (Rani),26,29,Readiness report,"Each control rated Ready, Gap or Not yet due",M-25,
+M-27,4,Tooling,Decide: compliance automation platform or spreadsheets for year one,CEO (Dana),26,29,Decision record,Decision and owner recorded,M-26,
+M-28,5,Milestone,Day 30 readiness review and handoff,Advisor (Rani),30,30,Readiness report; gap plan; Type 1 date confirmed,Founders accept the handoff; Type 2 window start date set,M-26,Readiness review
